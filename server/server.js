@@ -3,6 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 
 import authRoutes from './routes/authRoutes.js';
+import ratingRoutes from './routes/ratingRoutes.js';
+import notesRoutes from './routes/notesRoutes.js';
 
 dotenv.config();
 
@@ -24,6 +26,8 @@ app.get('/api/test', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/rating', ratingRoutes);
+app.use('/api/notes', notesRoutes);
 
 app.use((req, res) => {
     res.status(404).json({

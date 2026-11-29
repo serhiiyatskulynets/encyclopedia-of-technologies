@@ -38,6 +38,27 @@ db.exec(`
             ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS ratings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        user_id INTEGER NOT NULL,
+        technology_id INTEGER NOT NULL,
+
+        rating INTEGER NOT NULL
+            CHECK (rating >= 1 AND rating <= 5),
+
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+        FOREIGN KEY (user_id)
+            REFERENCES users(id)
+            ON DELETE CASCADE,
+
+        UNIQUE(user_id, technology_id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_ratings_technology_id
+    ON ratings(technology_id);
+
     CREATE INDEX IF NOT EXISTS idx_notes_user_id
     ON notes(user_id);
 `);

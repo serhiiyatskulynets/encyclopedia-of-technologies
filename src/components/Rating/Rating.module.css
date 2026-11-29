@@ -1,0 +1,84 @@
+.rating {
+  margin: 30px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.rating h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.average {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.averageStars,
+.stars {
+  display: flex;
+  gap: 5px;
+}
+
+.star,
+.active {
+  border: none;
+  background: none;
+  font-size: 30px;
+}
+
+.star {
+  color: #ccc;
+}
+
+.active {
+  color: #ffc107;
+}
+
+.stars button {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.stars button:hover:not(:disabled) {
+  color: #ffc107;
+}
+
+.stars button:disabled {
+  cursor: default;
+}
+
+.count {
+  margin-top: 5px;
+  color: #777;
+  font-size: 14px;
+}
+
+.userRating {
+  margin-top: 20px;
+}
+
+.userRating h4 {
+  margin-bottom: 8px;
+}
+
+.error {
+  margin-top: 10px;
+  color: #dc3545;
+}
+
+h4 {
+  color: white;
+}
+
+.avernumber {
+  color: #0579ff;
+}
+
+p {
+  color: #dc3545;
+}
