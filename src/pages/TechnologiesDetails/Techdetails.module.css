@@ -1,3 +1,289 @@
+.main {
+  min-height: 100vh;
+  background: #00132b;
+  color: white;
+}
+
 .details {
-    height: 500px;
+  max-width: 1250px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 50px 70px;
+  box-sizing: border-box;
+}
+
+.detailsEmpty {
+  max-width: 1250px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 50px 70px;
+  box-sizing: border-box;
+  height: 100vh;
+}
+
+.back {
+  display: block;
+  margin-bottom: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #4b9fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back:hover {
+  color: #0579ff;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 50px;
+  align-items: start;
+}
+
+.mainContent {
+  min-width: 0;
+}
+
+.technologyHeader {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.logo img {
+  width: 200px;
+}
+
+.technologyInfo h1 {
+  margin: 0 0 12px;
+  font-size: 68px;
+  font-weight: 700;
+}
+
+.technologyInfo p {
+  color: #a6b6c9;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.section {
+  margin-bottom: 55px;
+  scroll-margin-top: 30px;
+}
+
+.section h2 {
+  display: inline-block;
+  margin: 0 0 25px;
+  padding: 5px 18px;
+  border: 2px solid #0579ff;
+  border-radius: 30px;
+  color: #4b9fff;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.theoryBlock {
+  margin-bottom: 30px;
+  scroll-margin-top: 30px;
+}
+
+.theoryBlock h3,
+.codeExample h3 {
+  margin-bottom: 10px;
+  color: #e4edfa;
+  font-size: 17px;
+}
+
+.theoryBlock p {
+  margin-bottom: 10px;
+  color: #d0dceb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.theoryBlock ul,
+.infoList {
+  padding-left: 25px;
+  color: #d0dceb;
+}
+
+.resourcesList {
+  list-style: none;
+}
+
+.resourcesList li a {
+  color: white;
+  text-decoration: none;
+}
+
+.resourcesList li {
+  margin-bottom: 8px;
+  margin-left: -15px;
+}
+
+.theoryBlock li,
+.infoList li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.infoList,
+.resourcesList {
+  padding: 20px 25px 20px 45px;
+  background: #062b55;
+}
+
+.infoList li::marker {
+  color: #0579ff;
+}
+
+.resourcesList a:hover {
+  color: #0579ff;
+  text-decoration: underline;
+}
+
+.codeExample {
+  margin-bottom: 25px;
+}
+
+.codeExample pre {
+  overflow-x: auto;
+  padding: 20px;
+  border: 1px solid #0579ff;
+  border-radius: 8px;
+  background: #061c37;
+}
+
+.codeExample code {
+  color: #a6d4ff;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: static;
+  top: 25px;
+}
+
+.sidebarBlock {
+  padding: 20px;
+  border: 1px solid #0579ff;
+  border-radius: 18px;
+  background: #0a0057;
+}
+
+.sidebarBlock h3 {
+  margin: 0 0 22px;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.shortInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shortInfo p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  color: #4b9fff;
+  font-size: 14px;
+}
+
+.shortInfo strong {
+  color: #d0dcff;
+  font-weight: 600;
+}
+
+.contents {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contents a {
+  color: #4b9fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contents a:hover {
+  color: white;
+}
+
+.contents .subLink {
+  margin-left: 12px;
+  padding-left: 10px;
+  border-left: 2px solid #0579ff;
+  font-size: 12px;
+}
+
+.relatedTechnologies {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.relatedTechnologies p {
+  margin: 0;
+  color: #4b9fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .details {
+    padding: 20px;
+  }
+
+  .technologyHeader {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .logo {
+    width: 100px;
+    height: 100px;
+    font-size: 40px;
+  }
+
+  .technologyInfo h1 {
+    font-size: 30px;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .section h2 {
+    font-size: 21px;
+  }
 }

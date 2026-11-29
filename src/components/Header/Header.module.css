@@ -1,73 +1,113 @@
 header {
-    width: 100%;
-    height: 100px;
-    background-color: #0A0057;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    gap: 70px;
+  width: 100%;
+  height: 100px;
+  background-color: #0a0057;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 70px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .logo img {
-    width: 70px;
-    height: 70px;
-} 
+  width: 70px;
+  height: 70px;
+}
 
 .logo p {
-    font-size: 30px;
-    color: white;
-    font-weight: 700;
-    cursor: default;
+  font-size: 30px;
+  color: white;
+  font-weight: 700;
+  cursor: default;
 }
 
 .logo p span {
-    color: #0579FF;
+  color: #0579ff;
 }
 
 .navlink {
-    margin: 0 15px;    
-    color: white;
-    font-weight: 500;
-    text-decoration: none;
-    position: relative;
-    font-size: 20px;
-    transition: all 0.6s ease;
+  margin: 0 15px;
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  font-size: 20px;
+  transition: all 0.6s ease;
 }
 
 .navlink::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 3px;
-    left: 0;
-    bottom: -37px;
-    background-color: #0579FF;
-    transition: all 0.7s ease;
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -37px;
+  background-color: #0579ff;
+  transition: all 0.7s ease;
 }
 
 .navlink:hover::after {
-    width: 100%;
+  width: 100%;
 }
 
 .navlink:hover {
-    color: #0579FF;
+  color: #0579ff;
 }
 
 .loginbtn {
-    text-decoration: none;
-    color: white;
-    font-size: 18px;
-    background-color: #00132B;
-    border-radius: 30px;
-    padding: 10px 22px;
-    transition: all 0.4s ease;
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  background-color: #00132b;
+  border-radius: 30px;
+  padding: 10px 22px;
+  transition: all 0.4s ease;
 }
 
 .loginbtn:hover {
-    background-color: #001938;
+  background-color: #001938;
+}
+
+.useractions {
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.noteslink {
+  background-color: white;
+  margin-right: 30px;
+  border-radius: 50%;
+  padding: 5px 5px 5px 10px;
+}
+
+.noteslink img {
+  width: 35px;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logoutbtn {
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 18px;
+  background-color: #00132b;
+  border-radius: 30px;
+  padding: 10px 22px;
+  transition: all 0.4s ease;
+}
+
+.logoutbtn:hover {
+  background-color: #001938;
 }
