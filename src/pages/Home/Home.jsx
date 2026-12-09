@@ -36,7 +36,7 @@ function Home() {
 
 
     return (
-        <body>
+        <>
             <Header />
 
             <div className={styles.representation}>
@@ -205,7 +205,7 @@ function Home() {
 
             <Footer />
 
-        </body>
+        </>
     );
 }
 
