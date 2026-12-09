@@ -29,3 +29,6 @@ playwright-report/
 .env
 .env.*
 !.env.example
+
+# Cypress environment variables
+cypress.env.json
