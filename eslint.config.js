@@ -38,4 +38,18 @@ export default defineConfig([
             globals: globals.node,
         },
     },
+
+    {
+    files: ["cypress/e2e/**/*.cy.js", "cypress/support/**/*.js"],
+    languageOptions: {
+        globals: {
+        ...globals.browser,
+        ...globals.node,
+        ...globals.mocha,
+        Cypress: "readonly",
+        cy: "readonly",
+        expect: "readonly",
+        },
+    },
+    },
 ]);
