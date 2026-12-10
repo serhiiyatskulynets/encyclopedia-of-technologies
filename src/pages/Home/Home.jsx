@@ -9,8 +9,32 @@ import data from "../../assets/images/database.png";
 import devops from "../../assets/images/devops.png";
 import react from "../../assets/images/react-icon.png";
 import reactex from "../../assets/images/react-example.png";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import technologies from "../../data/technologies";
+import { getTopRatedTechnologies } from "../../services/ratingService";
 
 function Home() {
+    const [topTechnologies, setTopTechnologies] = useState([]);
+    const [topLoading, setTopLoading] = useState(true);
+    const [topError, setTopError] = useState("");
+
+    useEffect(() => {
+        async function fetchTopTechnologies() {
+            try {
+                const data = await getTopRatedTechnologies();
+                setTopTechnologies(data);
+            } catch (error) {
+                setTopError(error.message);
+            } finally {
+                setTopLoading(false);
+            }
+        }
+
+        fetchTopTechnologies();
+    }, []);
+
+
     return (
         <body>
             <Header />
@@ -80,16 +104,35 @@ function Home() {
                 <h2> Популярні технології </h2>
 
                 <div className={styles.populartechn}>
-                    <div className={styles.technblock}>
+                {topLoading ? (
+                    <p>Завантаження популярних технологій...</p>
+                ) : topError ? (
+                    <p>{topError}</p>
+                ) : topTechnologies.length === 0 ? (
+                    <p>Поки що немає оцінених технологій.</p>
+                ) : (
+                    topTechnologies.map((technology) => {
+                        const localTechnology = technologies.find((item) => item.id === technology.id);
 
-                    </div>
-                    <div className={styles.technblock}>
+                        return (
+                            <Link key={technology.id} to={`/technologiesdetailes/${technology.slug}`} className={styles.technblock}>
+                                {localTechnology && (
+                                    <img src={localTechnology.logo} alt={technology.name}/>
+                                )}
 
-                    </div>
-                    <div className={styles.technblock}>
+                                <h3>{technology.name}</h3>
 
-                    </div>
-                </div>
+                                <div className={styles.toprating}>
+                                    <span>★</span>
+                                    {Number(technology.averageRating).toFixed(1)}
+                                </div>
+
+                                <p> оцінок {technology.totalRatings} </p>
+                            </Link>
+                        );
+                    })
+                )}
+            </div>
             </div>
 
             <div className={styles.recomendation}>
@@ -108,7 +151,7 @@ function Home() {
                             DOM вона забезпечує високу продуктивність і 
                             швидке оновлення сторінок.   
                         </p>
-                        <button> Більше → </button>
+                        <Link  to="/technologiesdetailes/react" className={styles.reactlink}>  Більше → </Link>
                     </div>
                     <div className={styles.recexample}>
                         <div className={styles.exampleblock}>
